@@ -156,7 +156,7 @@ export default function Founder() {
                 ["10", "Departments"],
                 ["60", "Capabilities / agent"],
                 ["3,086", "Tests passing"],
-                ["v3.6", "Version"],
+                ["v3.7", "Version"],
               ].map(([n, l]) => (
                 <div
                   key={l}
