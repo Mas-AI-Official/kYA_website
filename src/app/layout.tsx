@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "KYA Mission Control · Prove what your AI agent actually did",
     description:
-      "Every agent run becomes a signed Mission Receipt. Cross-runtime, cross-surface, offline-verifiable. Live Mission Lab on Cloud Run with 9 interactive scenarios.",
+      "Every agent run becomes a signed Mission Receipt. Cross-runtime, cross-surface, offline-verifiable. Nine Mission Lab scenarios, from admit to replay blocked.",
     type: "website",
     siteName: "KYA Mission Control",
     locale: "en_US",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KYA Mission Control",
     description:
-      "Prove what your AI agent actually did. A signed, offline-verifiable Mission Receipt for every run, across any runtime. Live demo on Cloud Run.",
+      "Prove what your AI agent actually did. A signed, offline-verifiable Mission Receipt for every run, across any runtime.",
     images: ["/kya-logo.png"],
   },
   icons: {
@@ -96,7 +96,7 @@ const jsonLd = {
       alternateName: ["KYA", "Know Your Agent"],
       applicationCategory: "SecurityApplication",
       applicationSubCategory: "AI agent accountability, governance, and audit",
-      operatingSystem: "Cloud (Google Cloud Run), self-hostable",
+      operatingSystem: "Cloud, self-hostable",
       url: "https://kya.mas-ai.co",
       image: "https://kya.mas-ai.co/kya-logo.png",
       description:
@@ -125,7 +125,7 @@ const jsonLd = {
         price: "0",
         priceCurrency: "USD",
         availability: "https://schema.org/PreOrder",
-        description: "Live Mission Lab demo on Google Cloud Run; waitlist open.",
+        description: "Private beta; waitlist open.",
       },
       isRelatedTo: {
         "@type": "SoftwareApplication",

@@ -1,14 +1,15 @@
-import { NextRequest, NextResponse } from "next/server";
-
 export const runtime = "edge";
 
 /**
  * Waitlist intake, provider-agnostic.
  *
+ * Uses only web-standard Request/Response, because worker/index.ts serves this
+ * same handler on Cloudflare, where Next.js itself doesn't run.
+ *
  * Always:
  *   - Validates payload, basic anti-spam (honeypot + rate-limit by IP).
- *   - Writes a structured JSON line to stdout (Vercel surfaces these in
- *     the Logs tab; you can grep / forward to anywhere later).
+ *   - Writes a structured JSON line to stdout (Cloudflare and Vercel both
+ *     surface these in their logs view, but only for a limited time).
  *
  * Optional (light up when env vars exist):
  *   - RESEND_API_KEY + WAITLIST_NOTIFY_TO + WAITLIST_FROM
@@ -38,8 +39,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const lastHit = new Map<string, number>();
 const WINDOW_MS = 60_000; // 1 submission / IP / minute
 
-function clientIp(req: NextRequest): string {
+function clientIp(req: Request): string {
   return (
+    req.headers.get("cf-connecting-ip") ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     req.headers.get("x-real-ip") ||
     "anon"
@@ -122,17 +124,17 @@ async function notifyWebhook(p: Payload) {
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   let body: Partial<Payload>;
   try {
     body = (await req.json()) as Partial<Payload>;
   } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+    return Response.json({ ok: false, error: "invalid_json" }, { status: 400 });
   }
 
   // Honeypot, bots fill hidden fields. Pretend to succeed and don't burn a slot.
   if (body.website && body.website.length > 0) {
-    return NextResponse.json({ ok: true }, { status: 200 });
+    return Response.json({ ok: true }, { status: 200 });
   }
 
   const name = (body.name || "").toString().trim().slice(0, 200);
@@ -141,10 +143,10 @@ export async function POST(req: NextRequest) {
   const use_case = (body.use_case || "").toString().trim().slice(0, 4000);
 
   if (!name || !email) {
-    return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
+    return Response.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
   if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
+    return Response.json({ ok: false, error: "invalid_email" }, { status: 400 });
   }
 
   // Rate-limit only after the request looks legitimate, bad input shouldn't lock a user out.
@@ -152,7 +154,7 @@ export async function POST(req: NextRequest) {
   const now = Date.now();
   const last = lastHit.get(ip) || 0;
   if (now - last < WINDOW_MS) {
-    return NextResponse.json(
+    return Response.json(
       { ok: false, error: "rate_limited", retry_after_s: Math.ceil((WINDOW_MS - (now - last)) / 1000) },
       { status: 429 },
     );
@@ -161,7 +163,7 @@ export async function POST(req: NextRequest) {
   const payload: Payload = { name, email, company, use_case };
   lastHit.set(ip, now);
 
-  // Structured log line, Vercel surfaces this in Logs.
+  // Structured log line, surfaced in the host's logs.
   console.log(
     JSON.stringify({
       kind: "waitlist.signup",
@@ -181,7 +183,7 @@ export async function POST(req: NextRequest) {
     notifyWebhook(payload),
   ]);
 
-  return NextResponse.json({
+  return Response.json({
     ok: true,
     delivered: {
       resend: resend.sent,
@@ -192,7 +194,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET() {
-  return NextResponse.json(
+  return Response.json(
     { ok: false, error: "method_not_allowed", hint: "POST JSON to this endpoint" },
     { status: 405, headers: { Allow: "POST" } },
   );

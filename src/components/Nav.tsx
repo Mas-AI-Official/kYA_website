@@ -3,13 +3,18 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { LAB_CONSOLE } from "@/lib/lab";
 
 const navLinks = [
   { label: "Product", href: "#product" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Architecture", href: "#architecture" },
   { label: "Identity", href: "#identity" },
-  { label: "Live Lab", href: "#live-lab", highlight: true },
+  {
+    label: LAB_CONSOLE ? "Live Lab" : "Mission Lab",
+    href: "#live-lab",
+    highlight: Boolean(LAB_CONSOLE),
+  },
   { label: "Compare", href: "#compare" },
   { label: "Founder", href: "#founder" },
 ];

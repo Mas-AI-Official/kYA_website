@@ -15,8 +15,7 @@ import {
   Beaker,
   PlayCircle,
 } from "lucide-react";
-
-const LAB_BASE = "https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/";
+import { LAB_CONSOLE, LAB_DOCS, LAB_SHOWCASE } from "@/lib/lab";
 
 type Outcome = "admit" | "block" | "checkpoint" | "verify";
 
@@ -156,21 +155,25 @@ export default function LiveLab() {
         >
           <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-teal">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-teal opacity-70 animate-ping" />
+              {LAB_CONSOLE && (
+                <span className="absolute inline-flex h-full w-full rounded-full bg-teal opacity-70 animate-ping" />
+              )}
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-teal" />
             </span>
-            Live Mission Lab · Cloud Run · running now
+            {LAB_CONSOLE ? "Live Mission Lab · running now" : "Mission Lab"}
           </div>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-white">
             Nine scenarios.{" "}
             <span className="text-gradient-teal">
-              Real cryptography. No video.
+              {LAB_CONSOLE ? "Real cryptography. No video." : "Real cryptography."}
             </span>
           </h2>
           <p className="mt-5 text-slate-400 text-lg leading-relaxed">
-            Click any scenario to open the live border-checkpoint console. Each
-            click runs against real RFC 9421 signed requests, real Ed25519 keys,
-            and a real 12-state mission engine. The receipts are downloadable,
+            {LAB_CONSOLE
+              ? "Click any scenario to open the live border-checkpoint console. Each click runs"
+              : "The public console is offline while it moves to a new host, and the recording at the top of this page shows it running. Each scenario runs"}{" "}
+            against real RFC 9421 signed requests, real Ed25519 keys, and a real
+            12-state mission engine. The receipts are downloadable,
             offline-verifiable, and bit-identical to what an enterprise auditor
             would receive.
           </p>
@@ -179,14 +182,17 @@ export default function LiveLab() {
         <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {scenarios.map((s, i) => {
             const o = outcomeStyles[s.outcome];
-            const href = `${LAB_BASE}?scenario=${s.id}`;
             const Icon = s.icon;
             return (
               <motion.a
                 key={s.id}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(LAB_CONSOLE
+                  ? {
+                      href: `${LAB_CONSOLE}?scenario=${s.id}`,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    }
+                  : {})}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-10% 0px" }}
@@ -219,83 +225,87 @@ export default function LiveLab() {
                   </p>
                 </div>
 
-                <div className="relative mt-5 pt-4 border-t border-white/5 flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-slate-500">
-                    /console/?scenario={s.id}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[12px] text-slate-300 group-hover:text-white transition">
-                    Run
-                    <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
+                {LAB_CONSOLE && (
+                  <div className="relative mt-5 pt-4 border-t border-white/5 flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-slate-500">
+                      /console/?scenario={s.id}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[12px] text-slate-300 group-hover:text-white transition">
+                      Run
+                      <ArrowUpRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                )}
               </motion.a>
             );
           })}
         </div>
 
         {/* Lab CTA strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-10 relative rounded-2xl border border-teal/20 bg-gradient-to-br from-slate-950/80 to-slate-900/60 backdrop-blur p-6 sm:p-8 overflow-hidden"
-        >
-          <div
-            className="absolute -top-32 -right-32 w-96 h-96 rounded-full blur-3xl opacity-30"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(45,212,191,0.6), transparent 70%)",
-            }}
-          />
-          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex items-start gap-4">
-              <div className="h-12 w-12 rounded-xl border border-teal/30 bg-slate-950 flex items-center justify-center text-teal shrink-0">
-                <Beaker className="h-5 w-5" strokeWidth={1.8} />
+        {LAB_CONSOLE && (
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mt-10 relative rounded-2xl border border-teal/20 bg-gradient-to-br from-slate-950/80 to-slate-900/60 backdrop-blur p-6 sm:p-8 overflow-hidden"
+          >
+            <div
+              className="absolute -top-32 -right-32 w-96 h-96 rounded-full blur-3xl opacity-30"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(45,212,191,0.6), transparent 70%)",
+              }}
+            />
+            <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <div className="h-12 w-12 rounded-xl border border-teal/30 bg-slate-950 flex items-center justify-center text-teal shrink-0">
+                  <Beaker className="h-5 w-5" strokeWidth={1.8} />
+                </div>
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl text-white leading-tight">
+                    Skip the video. Run the policy gate yourself.
+                  </h3>
+                  <p className="mt-2 text-slate-400 text-[14px] leading-relaxed max-w-2xl">
+                    The lab is a real FastAPI service, signing real
+                    Ed25519 receipts, with the full mission state machine running
+                    in front of you. Replay-protected, signed, deterministic.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="font-display text-xl sm:text-2xl text-white leading-tight">
-                  Skip the video. Run the policy gate yourself.
-                </h3>
-                <p className="mt-2 text-slate-400 text-[14px] leading-relaxed max-w-2xl">
-                  The lab is a real FastAPI service on Cloud Run, signing real
-                  Ed25519 receipts, with the full mission state machine running
-                  in front of you. Replay-protected, signed, deterministic.
-                </p>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <a
+                  href={LAB_CONSOLE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 h-11 px-5 rounded-md bg-teal text-ink font-medium hover:bg-teal-300 transition"
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  Open the Mission Lab
+                  <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+                <a
+                  href={LAB_SHOWCASE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-white/10 bg-white/[0.02] text-slate-200 hover:border-white/20 hover:bg-white/[0.05] transition"
+                >
+                  4-agent parallel showcase
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={LAB_DOCS}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-white/10 bg-white/[0.02] text-slate-200 hover:border-white/20 hover:bg-white/[0.05] transition"
+                >
+                  API docs
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
               </div>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={LAB_BASE}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 h-11 px-5 rounded-md bg-teal text-ink font-medium hover:bg-teal-300 transition"
-              >
-                <PlayCircle className="h-4 w-4" />
-                Open the Mission Lab
-                <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a
-                href={`${LAB_BASE}gate/?auto=1`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-white/10 bg-white/[0.02] text-slate-200 hover:border-white/20 hover:bg-white/[0.05] transition"
-              >
-                4-agent parallel showcase
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href="https://kya-mission-lab-szw3mq5rma-nn.a.run.app/docs"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-md border border-white/10 bg-white/[0.02] text-slate-200 hover:border-white/20 hover:bg-white/[0.05] transition"
-              >
-                API docs
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        )}
       </div>
     </section>
   );

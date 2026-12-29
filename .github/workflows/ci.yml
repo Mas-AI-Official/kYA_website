@@ -34,3 +34,48 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  cloudflare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the static page
+        run: npm run cf:build
+
+      # Runs the real Worker locally. Nothing is deployed.
+      - name: Check the page and the waitlist form
+        run: |
+          npx --yes wrangler@4 dev --port 8787 > wrangler.log 2>&1 &
+          site=http://127.0.0.1:8787
+          curl -s -o /dev/null --retry 30 --retry-delay 2 --retry-all-errors "$site/" || { cat wrangler.log; exit 1; }
+
+          expect() { # name, expected status, curl arguments
+            code=$(curl -s -o body.txt -D headers.txt -w '%{http_code}' "${@:3}")
+            echo "$1: $code $(head -c 200 body.txt | tr '\n' ' ')"
+            [ "$code" = "$2" ] || { cat wrangler.log; exit 1; }
+          }
+          json='Content-Type: application/json'
+
+          expect "page" 200 "$site/"
+          grep -qi '^x-frame-options: sameorigin' headers.txt
+          grep -q 'Prove what your' body.txt
+          expect "logo" 200 "$site/kya-logo.png"
+          expect "missing page" 404 "$site/nope"
+          expect "form, wrong method" 405 "$site/api/waitlist"
+          expect "form, bad email" 400 -H "$json" -d '{"name":"CI","email":"nope"}' "$site/api/waitlist"
+          expect "form, signup" 200 -H "$json" -d '{"name":"CI","email":"ci@example.com"}' "$site/api/waitlist"
+          expect "form, repeat signup" 429 -H "$json" -d '{"name":"CI","email":"ci@example.com"}' "$site/api/waitlist"
+
+      - name: Check the deploy config
+        run: npx --yes wrangler@4 deploy --dry-run

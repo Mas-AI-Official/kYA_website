@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Maximize2, ExternalLink, CircleDot } from "lucide-react";
+import { LAB_CONSOLE } from "@/lib/lab";
 
 /**
  * HeroVideo: real KYA Mission Lab in motion.
@@ -23,8 +24,6 @@ import { Maximize2, ExternalLink, CircleDot } from "lucide-react";
  *   - Lab UI text in the video is small at <400px viewport, so we add
  *     a one-line summary overlay below the video on every breakpoint
  */
-
-const LAB_URL = "https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/";
 
 export default function HeroVideo() {
   return (
@@ -55,16 +54,18 @@ export default function HeroVideo() {
               <span className="h-2.5 w-2.5 rounded-full bg-green-400/40" />
             </div>
             <span className="ml-2 text-[11px] font-mono text-slate-400 truncate">
-              kya-mission-lab.run.app/console/
+              KYA Mission Lab · /console/
             </span>
           </div>
           <div className="hidden sm:flex items-center gap-2 shrink-0">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-signal-green opacity-75 animate-ping" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-signal-green" />
-            </span>
+            {LAB_CONSOLE && (
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-signal-green opacity-75 animate-ping" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-signal-green" />
+              </span>
+            )}
             <span className="text-[10px] uppercase tracking-[0.18em] text-slate-400 font-mono">
-              LIVE · running now
+              {LAB_CONSOLE ? "LIVE · running now" : "Recorded run"}
             </span>
           </div>
         </div>
@@ -95,15 +96,17 @@ export default function HeroVideo() {
           </video>
 
           {/* Click-to-fullscreen / open-lab overlay */}
-          <a
-            href={LAB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="absolute top-3 right-3 group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-medium text-white bg-black/60 backdrop-blur-md border border-white/15 hover:bg-black/80 hover:border-gold/40 transition"
-          >
-            <ExternalLink className="h-3 w-3 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            Try it yourself
-          </a>
+          {LAB_CONSOLE && (
+            <a
+              href={LAB_CONSOLE}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-3 right-3 group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-medium text-white bg-black/60 backdrop-blur-md border border-white/15 hover:bg-black/80 hover:border-gold/40 transition"
+            >
+              <ExternalLink className="h-3 w-3 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              Try it yourself
+            </a>
+          )}
         </div>
 
         {/* Caption bar: explains what the viewer is watching, in one line */}
@@ -132,8 +135,8 @@ export default function HeroVideo() {
           tiny on phones, so we restate the value in plain copy. */}
       <p className="mt-4 text-center text-[12.5px] text-slate-400 sm:hidden">
         <Maximize2 className="inline h-3 w-3 mr-1 align-text-bottom" />
-        Tap "Try it yourself" to open the full lab. Real signed requests, real
-        Ed25519 receipts, offline-verifiable.
+        {LAB_CONSOLE && 'Tap "Try it yourself" to open the full lab. '}
+        Real signed requests, real Ed25519 receipts, offline-verifiable.
       </p>
     </motion.div>
   );

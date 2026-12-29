@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import HeroVideo from "../HeroVideo";
+import { LAB_CONSOLE } from "@/lib/lab";
 
 const trustChips = [
   "Apache 2.0 open spec",
@@ -71,13 +72,14 @@ export default function Hero() {
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </a>
               <a
-                href="https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={LAB_CONSOLE || "#live-lab"}
+                {...(LAB_CONSOLE
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className="inline-flex items-center gap-2 h-12 px-5 rounded-md border border-teal/30 bg-teal/5 text-slate-100 hover:border-teal/50 hover:bg-teal/10 transition"
               >
                 <PlayCircle className="h-4 w-4 text-teal" />
-                Open the live Mission Lab
+                {LAB_CONSOLE ? "Open the live Mission Lab" : "See the nine scenarios"}
               </a>
             </motion.div>
 
