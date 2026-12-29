@@ -20,7 +20,7 @@ export default function Founder() {
             Built by MAS-AI Technologies Inc.
           </div>
           <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight text-white">
-            Governance-first thinking, proven in production with Daena.
+            Governance-first thinking, built into Daena.
           </h2>
           <p className="mt-5 text-slate-400 text-lg leading-relaxed">
             MAS-AI builds governed multi-agent systems for real-world operations.
@@ -98,9 +98,6 @@ export default function Founder() {
                 <span className="px-2.5 py-1 rounded border border-gold/20 bg-gold/5 text-gold">
                   Patent pending · Sunflower-Honeycomb
                 </span>
-                <span className="px-2.5 py-1 rounded border border-teal/20 bg-teal/5 text-teal">
-                  Production Cloud Run
-                </span>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-3 text-[12.5px] text-slate-400">
@@ -142,7 +139,7 @@ export default function Founder() {
           >
             <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-teal">
               <ServerCog className="h-3.5 w-3.5" />
-              Customer-zero · Daena (production)
+              Customer-zero · Daena
             </div>
             <h3 className="mt-3 text-white text-2xl font-display leading-tight">
               Daena will be customer-zero of KYA from week one.
@@ -150,8 +147,8 @@ export default function Founder() {
             <p className="mt-3 text-slate-400 leading-relaxed">
               Daena is MAS-AI&apos;s governed multi-agent platform, 10 departments,
               60 capabilities per agent, a 10-stage governance pipeline,
-              tiered NBMF memory, and production deployment on Cloud Run. Its
-              10 departments will produce real KYA mission receipts on day one.
+              and tiered NBMF memory. It runs on your own computer. Its 10
+              departments will produce real KYA mission receipts on day one.
             </p>
 
             <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -159,7 +156,7 @@ export default function Founder() {
                 ["10", "Departments"],
                 ["60", "Capabilities / agent"],
                 ["3,086", "Tests passing"],
-                ["v3.6", "Production tag"],
+                ["v3.6", "Version"],
               ].map(([n, l]) => (
                 <div
                   key={l}

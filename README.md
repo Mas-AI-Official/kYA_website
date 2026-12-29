@@ -214,7 +214,7 @@ npm run cf:deploy             # builds and uploads
 
 > No longer in use for `kya.mas-ai.co`. Kept for anyone who wants to run the site this way.
 
-Containerized Next.js (standalone output) on a serverless region in Toronto. Same region as Daena, scale-to-zero, ~150 MB image, sub-second cold starts.
+Containerized Next.js (standalone output) on a serverless region in Toronto: scale-to-zero, ~150 MB image, sub-second cold starts.
 
 ```bash
 # One-time:

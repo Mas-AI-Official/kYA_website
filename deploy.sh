@@ -16,7 +16,7 @@
 set -euo pipefail
 
 PROJECT="${PROJECT:-mas-ai-kya}"
-REGION="${REGION:-northamerica-northeast1}"   # Toronto — matches Daena
+REGION="${REGION:-northamerica-northeast1}"   # Toronto
 SERVICE="${SERVICE:-kya-website}"
 REPO="${REPO:-kya-website}"
 
