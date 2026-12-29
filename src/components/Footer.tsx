@@ -1,12 +1,17 @@
 import Image from "next/image";
 import { Github, Linkedin, Mail } from "lucide-react";
+import { LAB_CONSOLE, LAB_DOCS, LAB_SHOWCASE } from "@/lib/lab";
 
 type Link = readonly [string, string];
 
 const product: Link[] = [
-  ["Live Mission Lab", "https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/"],
-  ["4-agent showcase", "https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/gate/?auto=1"],
-  ["API docs", "https://kya-mission-lab-szw3mq5rma-nn.a.run.app/docs"],
+  ...(LAB_CONSOLE
+    ? ([
+        ["Live Mission Lab", LAB_CONSOLE],
+        ["4-agent showcase", LAB_SHOWCASE],
+        ["API docs", LAB_DOCS],
+      ] satisfies Link[])
+    : []),
   ["GitHub repo", "https://github.com/Mas-AI-Official/KYA_Mission_Control"],
   ["Receipt spec", "https://github.com/Mas-AI-Official/KYA_Mission_Control/blob/main/spec/kya-mission-receipt-spec.md"],
 ];

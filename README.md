@@ -11,10 +11,9 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-D4A843?style=for-the-badge)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![Tailwind](https://img.shields.io/badge/Tailwind-3.4-2DD4BF?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Cloud Run](https://img.shields.io/badge/deploy-Cloud%20Run-4285F4?style=for-the-badge&logo=googlecloud&logoColor=white)](#b-google-cloud-run)
-[![Live Lab](https://img.shields.io/badge/Live%20Lab-Cloud%20Run-2DD4BF?style=for-the-badge)](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/)
+[![Cloudflare](https://img.shields.io/badge/deploy-Cloudflare%20Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](#a--cloudflare-workers-recommended)
 
-[**Live Mission Lab →**](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/) · [**Product repo →**](https://github.com/Mas-AI-Official/KYA_Mission_Control) · [**MAS-AI →**](https://mas-ai.co)
+[**Product repo →**](https://github.com/Mas-AI-Official/KYA_Mission_Control) · [**MAS-AI →**](https://mas-ai.co)
 
 </div>
 
@@ -38,7 +37,7 @@ The site is built to feel like the product: **dark, technical, mission-control**
 | **Product** | Eight primitives — agent identity registry, ownership verification, permission policies, risk scoring, audit logs, compliance reports, platform API, reputation |
 | **How it works** | Five-step mission lifecycle + a 5-line SDK preview that wraps any LangChain / Anthropic Tools / OpenAI Assistants agent |
 | **Architecture** | Owner → Entity → Agent → Mission Policy Engine → Surfaces → Audit Ledger block diagram |
-| **Live Mission Lab** | **9 scenario cards deep-linked to a running Cloud Run console** — admit / block / checkpoint / verify, on real RFC 9421 signed requests |
+| **Mission Lab** | **9 scenario cards** — admit / block / checkpoint / verify, on real RFC 9421 signed requests. They link to the demo console once `src/lib/lab.ts` has its address |
 | **Use cases** | Marketplaces, SaaS, fintech, enterprise, freelance, AI insurance |
 | **Why now** | Standards rush · distribution moment · production pain |
 | **Comparison** | KYA vs AWS AgentCore vs Cloudflare WBA vs ERC-8004 |
@@ -49,23 +48,11 @@ The whole page is **server-rendered, fully responsive, scroll-reactive** (parall
 
 ---
 
-## 🧪 Try the live demo (no signup, no install)
+## 🧪 Mission Lab demo
 
-The hero section deep-links into our running **Mission Lab** on Cloud Run. Click any card to open it on the right scenario:
+The demo console is offline while it moves to a new host. While `LAB_ORIGIN` in [`src/lib/lab.ts`](src/lib/lab.ts) is empty, the page hides every link to it and every "live" label. Once the demo has a new host, put its address there to bring them back.
 
-| # | Scenario | Outcome | Question it answers |
-|--:|---|---|---|
-| 1 | [Verified mission](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=verified-success) | ✅ Admit | What does a green-light mission look like? |
-| 2 | [No passport](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=no-passport) | ❌ Block | Which agent is this — and who owns it? |
-| 3 | [Revoked passport](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=revoked-passport) | ❌ Block | How do I kill a key after it leaks? |
-| 4 | [Child scope escalation](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=child-escalation) | ❌ Block | What authority can a child claim? |
-| 5 | [Budget exceeded](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=budget-exceeded) | ⏸️ Checkpoint | How much has it spent on what? |
-| 6 | [High-risk action](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=high-risk) | ⏸️ Checkpoint | What needs a human signature? |
-| 7 | [Stuck browser](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=stuck-browser) | ⏸️ Checkpoint | How do I stop a wedged agent? |
-| 8 | [Replay blocked](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=replay-blocked) | ❌ Block | Can a captured request be reused? |
-| 9 | [Verify offline](https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/?scenario=verify-receipt) | 🔐 Verify | Can I prove this tomorrow without your servers? |
-
-Every click runs against a real FastAPI service, real Ed25519 keys, the real 12-state mission engine. The receipts are downloadable and offline-verifiable.
+The console opens on a scenario with `/console/?scenario=<id>`: `verified-success`, `no-passport`, `revoked-passport`, `child-escalation`, `budget-exceeded`, `high-risk`, `stuck-browser`, `replay-blocked` or `verify-receipt`.
 
 ---
 
@@ -147,6 +134,7 @@ The waitlist form on `#join-beta` works locally without any env vars — submiss
 ```
 .
 ├── public/
+│   ├── _headers                # Security headers on Cloudflare
 │   ├── kya-logo.png            # Brand mark (gold-on-black)
 │   └── favicon.svg
 ├── src/
@@ -175,33 +163,43 @@ The waitlist form on `#join-beta` works locally without any env vars — submiss
 │   │       ├── Founder.tsx
 │   │       └── CTA.tsx
 │   └── lib/
-│       └── cn.ts
+│       ├── cn.ts
+│       └── lab.ts              # Address of the Mission Lab demo, if any
 ├── .env.example                # All optional providers documented
 ├── next.config.mjs
 ├── package.json
 ├── tailwind.config.ts          # MAS-AI palette + animations
 ├── tsconfig.json
 ├── vercel.json                 # Security headers + Edge cache
-└── wrangler.toml               # Cloudflare Pages config
+├── worker/index.ts             # Cloudflare entry point: serves /api/waitlist
+└── wrangler.toml               # Cloudflare Workers config
 ```
 
 ---
 
 ## 🚢 Deploy
 
-### A · Cloudflare Pages (recommended)
+### A · Cloudflare Workers (recommended)
 
-Same provider as your DNS, free tier covers anything this site will see, and the Edge `/api/waitlist` runs as a Cloudflare Worker bundle for free.
+`npm run cf:build` exports the page as plain files in `out/`, which Cloudflare serves without limit on its free plan. A small Worker (`worker/index.ts`) answers `/api/waitlist` with the same code the other hosts use.
+
+**Connect the repository (no terminal needed):**
+
+1. Open **Cloudflare dashboard → Workers & Pages → Create** and import this repository, in the account that manages `mas-ai.co`.
+2. Name it `kya-mission-control`, to match `wrangler.toml`. Set the build command to `npm run cf:build` and the deploy command to `npx wrangler deploy`.
+3. Open the `workers.dev` address it gives you and check the page and the form.
+
+**Or deploy from a terminal:**
 
 ```bash
-npx wrangler login            # one-time, opens browser
-npm run cf:deploy             # builds via @cloudflare/next-on-pages and uploads
+npx wrangler@4 login          # one-time, opens browser
+npm run cf:deploy             # builds and uploads
 ```
 
-After the first deploy:
+**Then, once:**
 
-1. **Cloudflare Dashboard → Pages → `kya-mission-control` → Custom Domains** — enter `kya.mas-ai.co`. The CNAME is already set on the `mas-ai.co` zone, so Cloudflare validates and issues the TLS cert in ~30 s.
-2. **Settings → Environment Variables** — paste any of:
+1. **Domain:** in **DNS → Records**, note the current `kya` CNAME record and delete it, because Cloudflare refuses a Workers domain on a name that has one. Straight after, add `kya.mas-ai.co` as a custom domain on the Worker's **Domains** tab.
+2. **Waitlist email:** add any of these under the Worker's **Settings → Variables and Secrets**. Without one, signups are written only to the Worker's logs, which Cloudflare deletes after a few days.
 
    | Var | Effect |
    |---|---|
@@ -214,7 +212,9 @@ After the first deploy:
 
 ### B · Google Cloud Run
 
-Containerized Next.js (standalone output) on a serverless region in Toronto. Same region as Daena, scale-to-zero, ~150 MB image, sub-second cold starts.
+> No longer in use for `kya.mas-ai.co`. Kept for anyone who wants to run the site this way.
+
+Containerized Next.js (standalone output) on a serverless region in Toronto: scale-to-zero, ~150 MB image, sub-second cold starts.
 
 ```bash
 # One-time:
@@ -239,7 +239,7 @@ The script:
 npm run gcp:deploy:remote
 ```
 
-After deploy, attach the custom domain in **Cloud Run → kya-website → Custom Domains** (this also issues a managed cert), or update your Cloudflare CNAME from `kya-mission-control.pages.dev` to `ghs.googlehosted.com` (Cloud Run's domain-mapping target).
+After deploy, attach the custom domain in **Cloud Run → kya-website → Custom Domains** (this also issues a managed cert), or point your Cloudflare CNAME at `ghs.googlehosted.com` (Cloud Run's domain-mapping target).
 
 ### C · Vercel
 

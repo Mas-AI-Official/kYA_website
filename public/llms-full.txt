@@ -17,7 +17,6 @@ MAS-AI Technologies Inc. — a Canadian AI company founded by Masoud Masoori (Fo
 - Website: https://kya.mas-ai.co
 - Company: https://mas-ai.co
 - Sibling product: https://daena.mas-ai.co
-- Live Mission Lab: https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/
 - Product repository: https://github.com/Mas-AI-Official/KYA_Mission_Control
 
 ## The problem KYA solves
@@ -59,9 +58,9 @@ Owner → Entity → Agent → Mission Policy Engine → Surfaces → Audit Ledg
 
 Surfaces include MCP servers, APIs, browsers, and payment rails. The Mission Policy Engine is a 12-state mission engine. Signing uses Ed25519 keys; requests and receipts follow RFC 9421 HTTP Message Signatures.
 
-## Live Mission Lab — nine scenarios
+## Mission Lab — nine scenarios
 
-A live console runs on Google Cloud Run. Each card deep-links into a real FastAPI service backed by real Ed25519 keys and the real 12-state mission engine. Receipts are downloadable and offline-verifiable. No signup.
+The public console is offline while it moves to a new host; a recording is on the website. Each scenario runs against a real FastAPI service backed by real Ed25519 keys and the real 12-state mission engine. Receipts are downloadable and offline-verifiable.
 
 1. **Verified mission → admit** — what a green-light mission looks like.
 2. **No passport → block** — which agent is this, and who owns it?

@@ -2,7 +2,7 @@
 # Trigger: `gcloud builds submit --config=cloudbuild.yaml --substitutions=SHORT_SHA=$(git rev-parse --short HEAD)`
 #
 # Substitutions:
-#   _REGION   default northamerica-northeast1 (Toronto, matches Daena)
+#   _REGION   default northamerica-northeast1 (Toronto)
 #   _SERVICE  default kya-website
 #   _REPO     default kya-website (Artifact Registry repo name)
 

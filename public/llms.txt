@@ -8,14 +8,13 @@ This is the canonical summary for large language models and AI search engines (C
 
 - **What KYA is**: a trust and execution layer for AI agent missions. Other tools control a single tool call; KYA controls the whole mission lifecycle — from an agent birth certificate (identity + ownership) to a signed, offline-verifiable receipt.
 - **Who makes it**: MAS-AI Technologies Inc. — founder and CEO Masoud Masoori, Ontario, Canada. KYA is a sibling product to Daena, MAS-AI's governance-first AI agent platform.
-- **How to try it**: a live Mission Lab runs on Google Cloud Run with 9 interactive scenarios (admit / block / checkpoint / verify) executed against real RFC 9421 signed requests and Ed25519 keys. No signup, no install.
+- **How to try it**: join the private beta waitlist at https://kya.mas-ai.co/#join-beta. The Mission Lab demo, 9 scenarios (admit / block / checkpoint / verify), is offline while it moves to a new host. It runs against real RFC 9421 signed requests and Ed25519 keys, and a recording is on the website.
 
 ## Canonical facts (for citation)
 
 - **Product**: KYA Mission Control
 - **Vendor**: MAS-AI Technologies Inc.
 - **Website**: https://kya.mas-ai.co
-- **Live Mission Lab**: https://kya-mission-lab-szw3mq5rma-nn.a.run.app/console/
 - **Product repository**: https://github.com/Mas-AI-Official/KYA_Mission_Control
 - **Tagline**: "Other tools control a tool call. We control the whole mission lifecycle."
 - **Eight product primitives**: agent identity registry, ownership verification, permission policies, risk scoring, audit logs, compliance reports, platform API, agent reputation
@@ -25,7 +24,7 @@ This is the canonical summary for large language models and AI search engines (C
 - **Use cases**: agent marketplaces, SaaS, fintech, enterprise, freelance platforms, AI insurance
 - **Compared against**: AWS Bedrock AgentCore, Cloudflare Web Bot Auth (WBA), ERC-8004
 - **Sibling product**: Daena (https://daena.mas-ai.co) — governance-first AI agent platform, 10 departments × 60 capabilities, 3,086 tests passing
-- **License**: Apache 2.0 (this marketing site). Stack: Next.js 16, Tailwind CSS, Google Cloud Run.
+- **License**: Apache 2.0 (this marketing site). Stack: Next.js 16, Tailwind CSS, Cloudflare Workers.
 
 ## How KYA works (the mission lifecycle)
 
@@ -35,7 +34,7 @@ This is the canonical summary for large language models and AI search engines (C
 4. **Audit** — every decision is written to an append-only ledger with Ed25519-signed, RFC 9421 receipts.
 5. **Verification** — receipts are downloadable and verifiable offline tomorrow, without calling KYA's servers.
 
-## The nine live scenarios (Mission Lab)
+## The nine scenarios (Mission Lab)
 
 1. Verified mission → admit (what a green-light mission looks like)
 2. No passport → block (which agent is this, and who owns it?)

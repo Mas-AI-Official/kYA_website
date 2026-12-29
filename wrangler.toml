@@ -1,21 +1,23 @@
-# Cloudflare Pages config for KYA Mission Control
-# Deployed via @cloudflare/next-on-pages (compiles Next.js Edge to a Worker bundle).
+# Cloudflare Workers config for the KYA Mission Control website.
 #
-# One-time setup (after `wrangler login`):
-#   npm run cf:build && npm run cf:deploy
-#
-# CI deploys are configured separately when the user connects the GitHub repo
-# in the Cloudflare Pages dashboard — preserves preview deploys per PR.
+# `npm run cf:build` writes the page to ./out as plain files, which Cloudflare
+# serves free of charge. worker/index.ts only answers POST /api/waitlist.
+# The custom domain is added in the dashboard, see the README.
 
 name = "kya-mission-control"
+main = "worker/index.ts"
 compatibility_date = "2026-04-01"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".vercel/output/static"
 
-# Production environment variable bindings.
-# Real values are set via `wrangler pages secret put <KEY>` (encrypted at rest).
-[vars]
-# Public, build-time vars go here. Secrets do NOT. Empty for now.
+# Keep variables set in the dashboard, such as WAITLIST_NOTIFY_TO, on deploy.
+keep_vars = true
 
-# [env.production]
-# Use Pages dashboard or `wrangler pages deployment create` for env-specific overrides.
+[assets]
+directory = "./out"
+binding = "ASSETS"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]
+
+# Waitlist signups are written to these logs, so keep them on.
+[observability]
+enabled = true
